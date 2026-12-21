@@ -1,59 +1,84 @@
-console.log("This is a popup!")
+const form = document.getElementById('form');
+const input = document.getElementById('input_block_list');
+const empty = document.getElementById('empty');
+const count = document.getElementById('count');
+const status = document.getElementById('status');
+const list = document.getElementById('sites');
+let sites = [];
 
-function checkValid(blockString) {
-    const regex = /^[^;]+(;[^;]+)+$/
-    const valid = regex.test(blockString)
-    return valid
+function render() {
+    list.replaceChildren();
+    count.textContent = sites.length + ' 个网站';
+    empty.hidden = sites.length > 0;
+    sites.forEach((site, index) => {
+        const row = document.createElement('li');
+        const icon = document.createElement('span');
+        icon.className = 'site-icon';
+        icon.textContent = site.charAt(0).toUpperCase();
+        const name = document.createElement('span');
+        name.className = 'site-name';
+        name.textContent = site;
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'small-action';
+        edit.textContent = '编辑';
+        edit.addEventListener('click', () => {
+            const field = document.createElement('input');
+            field.className = 'edit-field';
+            field.value = site;
+            field.setAttribute('aria-label', '编辑网站地址');
+            const confirm = document.createElement('button');
+            confirm.type = 'button';
+            confirm.className = 'small-action';
+            confirm.textContent = '完成';
+            const finish = () => {
+                const value = field.value.trim();
+                if (!value || /[;；\s]/.test(value) || sites.some((s, i) => i !== index && s === value)) {
+                    status.textContent = '请输入不重复的单个网站地址。';
+                    return;
+                }
+                sites[index] = value;
+                changed();
+            };
+            row.replaceChildren(field, confirm);
+            confirm.addEventListener('click', finish);
+            field.addEventListener('keydown', event => {
+                if (event.key === 'Enter') finish();
+                if (event.key === 'Escape') render();
+            });
+            field.focus();
+            field.select();
+        });
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'small-action remove';
+        remove.textContent = '删除';
+        remove.addEventListener('click', () => {
+            sites.splice(index, 1);
+            changed();
+        });
+        row.append(icon, name, edit, remove);
+        list.append(row);
+    });
 }
 
-
-function main() {
-
-    let div_empty_container = document.getElementById("div_empty")
-    let div_container = document.getElementById("div_container")
-    let input_block_list = document.getElementById("input_block_list")
-
-    chrome.storage.sync.get("blockList", res => {
-        console.log('res: ', res.blockList)
-        if (res.blockList) {
-            div_empty_container.style.display = 'none'
-            div_container.style.display = 'flex'
-            input_block_list.value = res.blockList
-        } else {
-            div_empty_container.style.display = 'flex'
-            div_container.style.display = 'none'
-        }
-    })
-
-    let btn_empty_add = document.getElementById("btn_empty_add")
-    
-    btn_empty_add.addEventListener("click", function() {
-        div_empty_container.style.display = 'none'
-        div_container.style.display = 'flex'
-    })
-
-    let btn_ok = document.getElementById("btn_ok")
-    btn_ok.addEventListener('click', function() {
-        let blockString = input_block_list.value
-        if (blockString) {
-            if (checkValid(blockString)) {
-                chrome.storage.sync.set({blockList: blockString}, () => {
-                    console.log('storage sync success')
-                    chrome.runtime.sendMessage({
-                        type:"updateRules"
-                    })
-                    console.log('update rules success')
-                })
-            } else {
-                alert('block string has illegal pattern')
-            }
-            console.log('block string: ' + blockString)
-        } else {
-            alert('no block string')
-        }
-    })
-
+function changed() {
+    status.textContent = '清单有未保存的更改';
+    render();
 }
 
+chrome.storage.sync.get('blockList', result => {
+    sites = (result.blockList || '').split(';').map(s => s.trim()).filter(Boolean);
+    render();
+});
 
-main()
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    const entries = input.value.split(/[;；\s]+/).map(s => s.trim()).filter(Boolean);
+    if (!entries.length) return;
+    sites = [...new Set([...sites, ...entries])];
+    input.value = '';
+    changed();
+    input.focus();
+});
+

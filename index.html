@@ -1,28 +1,44 @@
-<html>
-  <head>
-    <meta charset="UTF-8">
-  </head>
-  <body>
-    <h1 style="flex-direction: row; width: 100%;">屏蔽网站</h1>
-    <div id="div_empty" style="display: flex; flex-direction: column; width: 400px; height: 200px; align-items: center; justify-content: center; ">
-      <div style="font-size: 30px; margin-bottom: 10px;">暂时没有屏蔽的网站</div>
-      <div id="btn_empty_add" style="display: flex; flex-direction: row; background-color: aqua; font-size: 20px;">
-        <div>点击添加</div>
-        <div>+</div>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>专注清单</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
       </div>
-    </div>
-
-    <div id="div_container" style="display: none; flex-direction: column; width: 400px;">
-      <div>多个网站(半角;分割)</div>
-      <div style="display: flex; flex-direction: row; align-items: center;">
-        <div style="display: flex; flex-direction: row; margin-right: 5px; font-size: 20px; font-weight: bold; width: 50px;">网址</div>
-        <input id="input_block_list" type="text" placeholder="输入需要屏蔽的网站" style="width: 350px; height: 2rem;"></input>
+      <div><div class="eyebrow">FOCUS SPACE</div><h1>专注清单</h1></div>
+    </header>
+    <section class="intro">
+      <span class="intro-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 5 14h6l-1 8 9-13h-6l0-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <div><h2>减少干扰，保持专注</h2><p>管理容易分心的网站，把时间留给重要的事。</p></div>
+    </section>
+    <section class="panel" aria-labelledby="list-title">
+      <div class="panel-heading"><h2 id="list-title">屏蔽网站</h2><span id="count" class="count">0 个网站</span></div>
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="5" stroke="currentColor" stroke-width="2"/><path d="M6 17h36M12 13h2m3 0h2m5 11v9m-4.5-4.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p>还没有添加网站</p>
       </div>
-      <div style="flex-direction: row; display: flex; align-items: center; justify-content: center; margin: 20px;">
-        <button id="btn_ok" style="size: 30px;">确认</button>
-      </div>
-    </div>
-    
-    <script src="index.js"></script>
-  </body>
+      <ul id="sites" class="sites" aria-label="网站清单"></ul>
+      <form id="form">
+        <label for="input_block_list">添加网站</label>
+        <div class="add-row">
+          <input id="input_block_list" placeholder="输入网站地址" autocomplete="off" spellcheck="false">
+          <button id="add" type="submit">添加</button>
+        </div>
+        <p class="hint">按 Enter 添加，也可粘贴多个地址。</p>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer>专注每一天</footer>
+  </main>
+  <script src="index.js"></script>
+</body>
 </html>
