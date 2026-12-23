@@ -21,6 +21,11 @@
       <div><h2>减少干扰，保持专注</h2><p>管理容易分心的网站，把时间留给重要的事。</p></div>
     </section>
     <section class="panel" aria-labelledby="list-title">
+      <div class="switch-row">
+        <label for="focus-switch">专注模式</label>
+        <input id="focus-switch" class="switch" type="checkbox" role="switch" checked>
+      </div>
+      <div id="focus-content">
       <div class="panel-heading"><h2 id="list-title">屏蔽网站</h2><span id="count" class="count">0 个网站</span></div>
       <div id="empty" class="empty">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="5" stroke="currentColor" stroke-width="2"/><path d="M6 17h36M12 13h2m3 0h2m5 11v9m-4.5-4.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -36,6 +41,12 @@
         <p class="hint">按 Enter 添加，也可粘贴多个地址。</p>
       </form>
       <p id="status" role="status" aria-live="polite"></p>
+      <section class="history" aria-labelledby="history-title">
+        <h2 id="history-title">曾屏蔽的网站</h2>
+        <p id="history-empty" class="hint">暂无已移除的记录</p>
+        <ul id="history-list" class="sites" aria-label="已移除的网站"></ul>
+      </section>
+      </div>
     </section>
     <footer>专注每一天</footer>
   </main>

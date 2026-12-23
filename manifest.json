@@ -1,6 +1,6 @@
 {
-  "name": "Hello Extensions of the world!",
-  "description": "Base Level Extension",
+  "name": "Block Website",
+  "description": "focus on our life",
   "version": "1.0",
   "manifest_version": 3,
   "permissions": [
@@ -14,7 +14,6 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_popup": "index.html",
-    "default_icon": "icon.png"
+    "default_popup": "index.html"
   }
 }

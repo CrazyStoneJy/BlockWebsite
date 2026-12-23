@@ -47,12 +47,26 @@ async function updateRules(){
 
 }
 
-chrome.runtime.onMessage.addListener((msg)=>{
+async function clearDynamicRules() {
+    const existing = await chrome.declarativeNetRequest.getDynamicRules();
 
+    const removeIds = existing.map(rule => rule.id);
+
+    if (removeIds.length === 0) return;
+
+    await chrome.declarativeNetRequest.updateDynamicRules({
+        removeRuleIds: removeIds
+    });
+
+    console.log('动态规则已全部清除');
+}
+
+chrome.runtime.onMessage.addListener((msg)=>{
   if(msg.type==="updateRules"){
     updateRules()
+  } else if (msg.type === "clear") {
+    clearDynamicRules()
   }
-
 })
 
 updateRules()

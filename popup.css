@@ -20,6 +20,15 @@ h2 { font-size: 16px; font-weight: 700; }
 .empty { display: flex; align-items: center; flex-direction: column; gap: 7px; padding: 14px 0; margin-bottom: 14px; border: 1px dashed #d9dfeb; background: #f8f9fd; border-radius: 12px; color: #677897; font-size: 13px; }
 .empty svg { width: 36px; height: 36px; }
 [hidden] { display: none !important; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.panel { transition: background-color .15s; }
+.panel.is-paused { background: #e9ebef; }
+.panel.is-paused #focus-content { opacity: .55; }
+.switch-row label { margin: 0; }
+input.switch { appearance: none; width: 40px; height: 24px; padding: 3px; border: 0; border-radius: 20px; background: #a6b0c2; cursor: pointer; }
+input.switch::before { content: ''; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; transition: transform .15s; }
+input.switch:checked { background: #405fd1; }
+input.switch:checked::before { transform: translateX(16px); }
 label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
 textarea { display: block; width: 100%; resize: vertical; min-height: 70px; border: 1px solid #d5ddeb; border-radius: 10px; padding: 10px; font: inherit; font-size: 13px; color: #202c40; background: #fbfcff; }
 textarea:focus { outline: 2px solid #5578e8; outline-offset: 1px; }
@@ -29,6 +38,7 @@ button { width: 100%; border: 0; border-radius: 10px; padding: 11px; background:
 button:hover { background: #344fb7; }
 button:focus-visible { outline: 2px solid #405fd1; outline-offset: 3px; }
 #status { font-size: 12px; color: #405baf; line-height: 1.5; }
+#status.success { color: #187447; }
 #status:not(:empty) { margin-top: 8px; }
 footer { text-align: center; margin-top: 14px; }
 .sites { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
@@ -43,3 +53,7 @@ input { min-width: 0; border: 1px solid #d5ddeb; border-radius: 9px; padding: 9p
 input:focus { outline: 2px solid #5578e8; outline-offset: 1px; }
 .add-row input, .edit-field { flex: 1; width: 0; }
 #add { width: auto; padding: 9px 13px; }
+.history { border-top: 1px solid #e9edf5; margin-top: 14px; padding-top: 14px; }
+.history h2 { font-size: 14px; color: #52617a; }
+.history .sites:not(:empty) { margin: 4px 0 0; }
+.history .site-name { font-weight: 500; color: #64728b; }
